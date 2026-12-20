@@ -561,7 +561,7 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  document.getElementById('next').addEventListener('click', () => step(1));
  reel.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) } if (e.key === 'ArrowRight') { e.preventDefault(); step(1) } });
 
- for (const a of document.querySelectorAll('[data-buy]')) { a.href = COUPANG_URL; a.target = '_blank'; a.rel = 'noopener'; }
+ for (const a of document.querySelectorAll('[data-buy]')) { a.href = COUPANG_URL; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer'; }
  if (CONTACT) document.getElementById('contact').textContent = CONTACT;
 
  const hdr = document.querySelector('header');
