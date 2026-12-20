@@ -247,6 +247,14 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 .deal .unit{display:flex;align-items:baseline;gap:8px;margin-top:10px}
 .deal .unit b{font:400 clamp(40px,4.4vw,56px)/1 var(--display);letter-spacing:-.03em}
 .deal .unit span{font-weight:800;font-size:15px}
+.bargain{margin-top:12px;border:2px dashed var(--ink);border-radius:18px;padding:12px 16px 14px;background:#FFF6D1;display:grid;gap:4px;justify-items:start}
+.bargain .was{font-size:15px;font-weight:700;color:#3a3a36}
+.bargain s{color:#7a7a74;text-decoration-thickness:2px;text-decoration-color:#D7263D}
+.bargain b{font:400 clamp(28px,2.6vw,34px)/1.05 var(--display);color:#D7263D;letter-spacing:-.02em}
+.bargain em{font-style:normal;font-weight:800;font-size:14px;background:#D7263D;color:#fff;border-radius:999px;padding:4px 12px}
+.bargain.plain{background:#F2F1EE;border-style:solid;border-color:#c9c8c2}
+.bargain.plain span{font-weight:700;font-size:15px;color:#3a3a36;line-height:1.45}
+.deal.best .bargain{background:#fff}
 .meter{height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;margin:8px 0 4px}
 .meter i{display:block;height:100%;background:var(--blue)}
 .deal small{font-size:13px;color:#4d4d48}
@@ -574,8 +582,14 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
  ).join('');
 
 const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
- const maxU = Math.max(...units);
- document.getElementById('offers').innerHTML = OFFERS.map((o, i) => `<div class="deal${o.best ? ' best' : ''} rise"><span class="tag">${esc(o.tag)}</span><h3>${esc(o.name)}</h3><p class="price">${EVENT_ON ? '특가 ' : ''}${won(o.price)}</p><div class="unit"><span>1개당</span><b>${won(units[i])}</b></div><div class="meter" aria-hidden="true"><i style="width:${Math.round(units[i] / maxU * 100)}%"></i></div><small>막대가 짧을수록 1개당 가격이 저렴해요</small>${o.best ? `<img class="pick" src="assets/p-santa.webp" alt="산타 모자를 쓰고 트리플액션 세정제 한 알을 든 파코"><span class="save">4개입보다 1개당 <b>${won(units[2]-units[i])}</b> 저렴</span>` : ''}<a class="btn ${o.best ? 'dark' : 'light'}" data-buy href="#">쿠팡에서 담기 ${arrow}</a></div>`).join('');
+ const base = OFFERS.find(o => parseInt(o.name) === 4);
+ const bargain = o => {
+  const n = Math.round(parseInt(o.name) / 4);
+  if (!base || n <= 1) return `<div class="bargain plain"><span>처음이라면 4개입으로<br>가볍게 시작해 보세요</span></div>`;
+  const full = base.price * n, save = full - o.price, pct = Math.floor(save / full * 100);
+  return `<div class="bargain"><span class="was">4개입 ${n}번 사면 <s>${won(full)}</s></span><b>${won(save)} 아껴요</b><em>${pct}% 할인 효과</em></div>`;
+ };
+ document.getElementById('offers').innerHTML = OFFERS.map((o, i) => `<div class="deal${o.best ? ' best' : ''} rise"><span class="tag">${esc(o.tag)}</span><h3>${esc(o.name)}</h3><p class="price">${EVENT_ON ? '특가 ' : ''}${won(o.price)}</p><div class="unit"><span>1개당</span><b>${won(units[i])}</b></div>${bargain(o)}${o.best ? `<img class="pick" src="assets/p-santa.webp" alt="산타 모자를 쓰고 트리플액션 세정제 한 알을 든 파코">` : ''}<a class="btn ${o.best ? 'dark' : 'light'}" data-buy href="#">쿠팡에서 담기 ${arrow}</a></div>`).join('');
  if (!EVENT_ON) { document.getElementById('top-event').remove(); document.getElementById('offer-h').textContent = '구성별 가격'; document.querySelector('#offer .head p').textContent = '필요한 만큼 골라 담으세요.'; }
 
  document.getElementById('tests').innerHTML = TESTS.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
