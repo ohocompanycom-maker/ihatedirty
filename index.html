@@ -206,9 +206,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer a{text-decoration:none;color:#fff;font-weight:800}
 
 /* event bar */
-.event{background:var(--ink);color:#fff;font-size:14px}
+.event{background:#D7263D;color:#fff;font-size:14px}
 .event .wrap{display:flex;justify-content:center;align-items:center;gap:8px 14px;flex-wrap:wrap;min-height:40px;padding-block:6px;text-align:center}
-.event b{color:var(--lime);font-weight:800}
+.event b{color:#fff;text-decoration:underline;text-decoration-color:#F4C542;text-decoration-thickness:2px;font-weight:800}
 .event a{color:#fff;font-weight:800;text-decoration-color:var(--lime);text-decoration-thickness:2px}
 /* product stat */
 .stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:26px 0 0;padding:16px 20px;border:2px solid #fff;border-radius:20px;background:var(--blue-deep)}
@@ -221,15 +221,15 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 .offer .head p{margin-top:12px;color:var(--soft);font-size:18px}
 .offer .head img{width:clamp(130px,15vw,200px);flex:none}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
-.deal{position:relative;border:var(--line);border-radius:30px;background:#fff;padding:24px 24px 22px;display:flex;flex-direction:column;gap:6px}
+.deal{color:var(--ink);position:relative;border:var(--line);border-radius:30px;background:#fff;padding:24px 24px 22px;display:flex;flex-direction:column;gap:6px}
 .deal .tag{position:absolute;top:-14px;left:20px}
 .deal.best{background:var(--lime);border-width:4px;box-shadow:10px 10px 0 var(--ink);transform:translateY(-14px);z-index:1}
 .deal.best .tag{background:var(--ink);color:var(--lime);border-color:var(--ink);font-size:16px;padding:8px 16px;top:-20px}
-.deal .pick{position:absolute;right:14px;top:-78px;width:96px;pointer-events:none}
+.deal .pick{position:absolute;right:14px;top:-112px;width:100px;pointer-events:none}
 .deal .save{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:6px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
 .deal .save b{color:var(--lime)}
 .deal.best .btn{min-height:60px;font-size:18px}
-@media(max-width:860px){.deal.best{order:-1;transform:none;margin:70px 0 10px}}
+@media(max-width:860px){.deal.best{order:-1;transform:none;margin:100px 0 10px}}
 .deal h3{font-size:clamp(24px,2.4vw,30px);margin-top:6px}
 .deal .price{font:800 18px/1.3 var(--body)}
 .deal .unit{display:flex;align-items:baseline;gap:8px;margin-top:10px}
@@ -299,6 +299,21 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
  .js .rise.in{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* christmas offer */
+.offer{position:relative;overflow:hidden;background-color:#11472B;color:#fff;
+ background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.55) 1.2px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.35) 2.4px,transparent 3.2px);
+ background-size:120px 120px,70px 70px,190px 190px;background-position:0 0,35px 20px,60px 90px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 720px,35px 440px,60px 1230px}}
+@media(prefers-reduced-motion:reduce){.offer{animation:none}}
+.offer .garland{position:absolute;top:0;left:0;width:100%;height:clamp(36px,4vw,60px)}
+.offer .head p{color:#d6e8dc}
+.offer .xmas{display:inline-block;font:400 clamp(18px,1.8vw,24px)/1 var(--display);color:#F4C542;margin-bottom:10px;letter-spacing:.02em}
+.offer .note{color:#b9d3c2}
+.deal .save{background:#D7263D}
+.deal.best .tag{background:#D7263D!important;color:#fff!important;border-color:#000!important}
+.deal.best{box-shadow:10px 10px 0 #D7263D!important}
+.offer .head img{filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
 </style>
 </head>
 <body>
@@ -352,10 +367,12 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 </section>
 
 <section class="offer" id="offer" aria-labelledby="offer-h">
+ <svg class="garland" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q150 52 300 14 T600 14 T900 14 T1200 8" fill="none" stroke="#0b2f1c" stroke-width="3"/>
+<g><circle cx="60" cy="26" r="9" fill="#D7263D"/><circle cx="150" cy="38" r="9" fill="#F4C542"/><circle cx="240" cy="28" r="9" fill="#CBDA46"/><circle cx="340" cy="20" r="9" fill="#fff"/><circle cx="440" cy="34" r="9" fill="#D7263D"/><circle cx="540" cy="24" r="9" fill="#F4C542"/><circle cx="640" cy="20" r="9" fill="#CBDA46"/><circle cx="740" cy="34" r="9" fill="#fff"/><circle cx="840" cy="24" r="9" fill="#D7263D"/><circle cx="940" cy="20" r="9" fill="#F4C542"/><circle cx="1040" cy="32" r="9" fill="#CBDA46"/><circle cx="1140" cy="22" r="9" fill="#fff"/></g></svg>
  <div class="wrap">
   <div class="head">
-   <div><h2 id="offer-h" class="rise">크리스마스 특가 진행 중</h2><p class="rise">런칭 한정 수량이에요. 이벤트가 끝나면 정상가로 돌아가요.</p></div>
-   <img class="rise" src="assets/p-flag.webp" alt="" loading="lazy">
+   <div><span class="xmas rise">Merry Christmas</span><h2 id="offer-h" class="rise">크리스마스 특가 진행 중</h2><p class="rise">런칭 한정 수량이에요. 이벤트가 끝나면 정상가로 돌아가요.</p></div>
+   <img class="rise" src="assets/p-santa.webp" alt="산타 모자를 쓰고 트리플액션 세정제 한 알을 든 파코" loading="lazy">
   </div>
   <div class="offers" id="offers"></div>
   <p class="note">가격은 쿠팡 상품 페이지 기준이며, 이벤트 종료 후 바뀔 수 있어요. 1개당 가격은 정제 1알 기준이에요.</p>
