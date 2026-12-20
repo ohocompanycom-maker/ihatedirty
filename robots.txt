@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ihatedirty.com/sitemap.xml
+#DaumWebMasterTool:7829dd652f022471b6b88d28f0a09d905fe4d1441f75feb2086c968da314ff6e:ubzIveTGtsxhBV8rQHuYmA==
