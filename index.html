@@ -212,6 +212,11 @@ header.scrolled{box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
 .collab img{width:84px;margin:0;flex:none}
 .collab b{font:400 24px/1.2 var(--display);display:block}
 .collab span{color:var(--soft);font-size:16px}
+.collab>div{flex:1}
+.collab-qr{margin:0 0 0 auto;flex:none;text-align:center}
+.collab-qr img{width:104px;height:104px;border:2.5px solid var(--ink);border-radius:14px;padding:4px;background:#fff}
+.collab-qr figcaption{font-size:12px;font-weight:700;color:var(--soft);margin-top:6px;line-height:1.35}
+@media(max-width:760px){.collab-qr{display:none}}
 .collab-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .collab-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:2.5px solid var(--ink)}
 .collab-cta .kakao{background:#FEE500;color:#191919}
@@ -519,7 +524,7 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
   <h2 id="close-h" class="rise">오늘 청소, 파코랑 끝내요</h2>
   <p class="rise">지금은 쿠팡에서 만나볼 수 있어요. 파란 물 한 번이면 욕실 기분이 달라져요.</p>
   <div class="cta rise"><a class="btn dark" data-buy href="#">쿠팡에서 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  <div class="collab rise"><div><b>공동구매·협업 제안 환영해요</b><span id="contact">인플루언서 공동구매, 브랜드 협업 제안은 카카오톡 채널로 편하게 보내 주세요.</span><div class="collab-cta"><a class="kakao" href="https://pf.kakao.com/_YxnxeDX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a><a class="kakao-add" href="https://pf.kakao.com/_YxnxeDX/friend" target="_blank" rel="noopener">채널 추가</a></div></div></div>
+  <div class="collab rise"><div><b>공동구매·협업 제안 환영해요</b><span id="contact">인플루언서 공동구매, 브랜드 협업 제안은 카카오톡 채널로 편하게 보내 주세요.</span><div class="collab-cta"><a class="kakao" href="https://pf.kakao.com/_YxnxeDX/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a><a class="kakao-add" href="https://pf.kakao.com/_YxnxeDX/friend" target="_blank" rel="noopener">채널 추가</a></div></div><figure class="collab-qr"><img src="assets/kakao-qr.png" alt="아이헤이트더티 카카오톡 채널 QR 코드" width="396" height="396" loading="lazy"><figcaption>휴대폰 카메라로<br>찍으면 바로 연결</figcaption></figure></div>
   <img src="assets/p-phone.webp" alt="스마트폰으로 협업 제안을 확인하는 파코" loading="lazy">
  </div>
 </section>
