@@ -126,7 +126,10 @@ header.scrolled{box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
 
 /* story */
 .story{background:var(--lime);color:var(--ink);padding:clamp(70px,10vw,130px) 0;overflow:hidden}
-.story .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:start}
+.story .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.story .copy{display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,32px)}
+.story .copy>div{flex:1;min-width:0}
+.story .copy>img{flex:none;width:clamp(96px,13vw,190px);height:auto}
 .story h2{color:var(--ink)}
 .story h2 em{font-style:normal}
 .story .top p{color:#23260a;max-width:44ch;font-size:18px}
@@ -146,6 +149,8 @@ header.scrolled{box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--stone);border:var(--line);border-radius:36px;padding:clamp(22px,3vw,38px) clamp(16px,2.4vw,30px) 18px}
 .duo figure{margin:0;text-align:center}
 .duo img{margin:0 auto;height:clamp(200px,24vw,320px);width:auto}
+.duo.hello{grid-template-columns:1fr;padding-bottom:clamp(22px,3vw,38px)}
+.duo.hello img{height:clamp(240px,30vw,400px)}
 .duo figcaption{font:800 14px/1 var(--body);margin-top:14px;color:#4a4a45}
 .paco .intro{font-size:18px;color:var(--soft);margin:20px 0 28px;max-width:40ch}
 .profile{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:var(--line)}
@@ -225,11 +230,11 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 .deal .tag{position:absolute;top:-14px;left:20px}
 .deal.best{background:var(--lime);border-width:4px;box-shadow:10px 10px 0 var(--ink);transform:translateY(-14px);z-index:1}
 .deal.best .tag{background:var(--ink);color:var(--lime);border-color:var(--ink);font-size:16px;padding:8px 16px;top:-20px}
-.deal .pick{position:absolute;right:14px;top:-112px;width:100px;pointer-events:none}
+.deal .pick{position:absolute;right:6px;top:-150px;width:clamp(124px,11vw,150px);pointer-events:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
 .deal .save{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:6px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
 .deal .save b{color:var(--lime)}
 .deal.best .btn{min-height:60px;font-size:18px}
-@media(max-width:860px){.deal.best{order:-1;transform:none;margin:100px 0 10px}}
+@media(max-width:860px){.deal.best{order:-1;transform:none;margin:140px 0 10px}}
 .deal h3{font-size:clamp(24px,2.4vw,30px);margin-top:6px}
 .deal .price{font:800 18px/1.3 var(--body)}
 .deal .unit{display:flex;align-items:baseline;gap:8px;margin-top:10px}
@@ -265,6 +270,8 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 .score b{font:400 clamp(72px,9vw,120px)/.9 var(--display);letter-spacing:-.04em}
 .score span{font:400 32px/1 var(--display)}
 .score span{display:flex;flex-direction:column;gap:6px;font:400 clamp(22px,2.4vw,30px)/1.05 var(--display)}
+.score b{white-space:nowrap}.score b i{font-style:normal;font-size:.6em;vertical-align:.45em;margin-left:2px}
+@media(max-width:560px){.score{flex-wrap:wrap;gap:4px 10px}.score b{font-size:64px}}
 .score small{font:700 13px/1.2 var(--body,inherit);color:#4d4d48;letter-spacing:0}
 .themes{list-style:none;margin:0 0 clamp(22px,3vw,34px);padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .themes li{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:var(--line);border-radius:999px;padding:10px 16px 10px 18px}
@@ -337,7 +344,7 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
     <a class="btn ghost" href="#paco">파코 만나기</a>
    </div>
   </div>
-  <div class="art"><img src="assets/cover.webp" alt="청소솔을 들고 있는 까만 강아지 캐릭터 파코" width="1100" height="1621" fetchpriority="high"></div>
+  <div class="art"><img src="assets/cover2.webp" alt="청소솔을 들고 있는 까만 강아지 캐릭터 파코" width="1304" height="1621" fetchpriority="high"></div>
  </div>
  <div class="water" aria-hidden="true">
   <svg class="back" viewBox="0 0 2400 120" preserveAspectRatio="none"><path fill="#6fa3ee" d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 T1500 60 T1800 60 T2100 60 T2400 60 V120 H0Z"/></svg>
@@ -372,7 +379,6 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
  <div class="wrap">
   <div class="head">
    <div><span class="xmas rise">Merry Christmas</span><h2 id="offer-h" class="rise">크리스마스 특가 진행 중</h2><p class="rise">런칭 한정 수량이에요. 이벤트가 끝나면 정상가로 돌아가요.</p></div>
-   <img class="rise" src="assets/p-santa.webp" alt="산타 모자를 쓰고 트리플액션 세정제 한 알을 든 파코" loading="lazy">
   </div>
   <div class="offers" id="offers"></div>
   <p class="note">가격은 쿠팡 상품 페이지 기준이며, 이벤트 종료 후 바뀔 수 있어요. 1개당 가격은 정제 1알 기준이에요.</p>
@@ -415,7 +421,7 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
  <div class="wrap">
   <div class="head">
    <h2 id="rev-h" class="rise">고객님들의<br>이유 있는 선택</h2>
-   <div class="score rise" aria-label="쿠팡 리뷰 2,951개 중 89%가 최고 또는 좋음 평가"><b>89%</b><span>최고·좋음 평가<small>쿠팡 리뷰 2,951개 기준</small></span></div>
+   <div class="score rise" aria-label="쿠팡 리뷰 2,951개 중 2,500명 넘는 고객이 최고 또는 좋음 평가"><b>2,500<i>+</i></b><span>명이 최고·좋음 평가<small>쿠팡 리뷰 2,951개 기준</small></span></div>
   </div>
   <ul class="themes rise" aria-label="후기에서 가장 많이 나온 이야기">
    <li><b>넣기만 하면 끝</b><span>약 516건</span></li>
@@ -433,10 +439,10 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
  <div class="wrap">
   <div class="top">
    <h2 id="story-h" class="rise">청소용품 캐릭터는<br>왜 늘 <em>아저씨</em>였을까?</h2>
-   <div class="rise">
+   <div class="copy rise"><div>
     <p>세정제 하면 떠오르는 얼굴은 대부분 근육질이거나 작업복을 입은 아저씨였어요. 힘세고 든든하지만, 청소를 즐겁게 만들어 주진 않았죠.</p>
     <p>아이헤이트더티는 다르게 가기로 했어요. 이름은 “더러운 건 못 참아”라고 단호하게, 얼굴은 보기만 해도 웃음 나는 까만 강아지 파코로. 강한 효능과 귀여운 위트, 둘 다 놓치지 않는 게 우리 방식이에요.</p>
-   </div>
+   </div><img src="assets/p-stand.webp" alt="아저씨 대신 아이헤이트더티의 얼굴이 된 까만 강아지 파코" width="352" height="464" loading="lazy"></div>
   </div>
   <ul class="values">
    <li class="rise"><div><h3>청소를 유쾌하게</h3></div><p>캐릭터의 위트로 번거로운 청소를 즐거운 순간으로 바꿔요. 가볍고 장난스럽되, 제품의 신뢰는 절대 해치지 않아요.</p><img src="assets/p-snorkel.webp" alt="" loading="lazy"></li>
@@ -449,9 +455,8 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 <section class="paco" id="paco" aria-labelledby="paco-h">
  <div class="wrap">
   <div class="grid">
-   <div class="duo rise">
-    <figure><img src="assets/paco-front.webp" alt="파코 앞모습" loading="lazy"><figcaption>앞모습</figcaption></figure>
-    <figure><img src="assets/paco-back.webp" alt="파코 뒷모습, 동그랗게 말린 꼬리" loading="lazy"><figcaption>뒷모습</figcaption></figure>
+   <div class="duo hello rise">
+    <figure><img src="assets/p-wave.webp" alt="한 손을 번쩍 들고 반갑게 인사하는 파코" width="499" height="520" loading="lazy"></figure>
    </div>
    <div>
     <h2 id="paco-h" class="rise">안녕, 나는 파코야</h2>
@@ -563,7 +568,7 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 
 const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  const maxU = Math.max(...units);
- document.getElementById('offers').innerHTML = OFFERS.map((o, i) => `<div class="deal${o.best ? ' best' : ''} rise"><span class="tag">${esc(o.tag)}</span><h3>${esc(o.name)}</h3><p class="price">${EVENT_ON ? '특가 ' : ''}${won(o.price)}</p><div class="unit"><span>1개당</span><b>${won(units[i])}</b></div><div class="meter" aria-hidden="true"><i style="width:${Math.round(units[i] / maxU * 100)}%"></i></div><small>막대가 짧을수록 1개당 가격이 저렴해요</small>${o.best ? `<img class="pick" src="assets/p-best.webp" alt=""><span class="save">4개입보다 1개당 <b>${won(units[2]-units[i])}</b> 저렴</span>` : ''}<a class="btn ${o.best ? 'dark' : 'light'}" data-buy href="#">쿠팡에서 담기 ${arrow}</a></div>`).join('');
+ document.getElementById('offers').innerHTML = OFFERS.map((o, i) => `<div class="deal${o.best ? ' best' : ''} rise"><span class="tag">${esc(o.tag)}</span><h3>${esc(o.name)}</h3><p class="price">${EVENT_ON ? '특가 ' : ''}${won(o.price)}</p><div class="unit"><span>1개당</span><b>${won(units[i])}</b></div><div class="meter" aria-hidden="true"><i style="width:${Math.round(units[i] / maxU * 100)}%"></i></div><small>막대가 짧을수록 1개당 가격이 저렴해요</small>${o.best ? `<img class="pick" src="assets/p-santa.webp" alt="산타 모자를 쓰고 트리플액션 세정제 한 알을 든 파코"><span class="save">4개입보다 1개당 <b>${won(units[2]-units[i])}</b> 저렴</span>` : ''}<a class="btn ${o.best ? 'dark' : 'light'}" data-buy href="#">쿠팡에서 담기 ${arrow}</a></div>`).join('');
  if (!EVENT_ON) { document.getElementById('top-event').remove(); document.getElementById('offer-h').textContent = '구성별 가격'; document.querySelector('#offer .head p').textContent = '필요한 만큼 골라 담으세요.'; }
 
  document.getElementById('tests').innerHTML = TESTS.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
