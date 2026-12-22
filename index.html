@@ -2,6 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CZ72CTW2BV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CZ72CTW2BV');
+</script>
 <meta name="naver-site-verification" content="27655cbeb829af1662a258dfbe71afbe42d24a4a" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>아이헤이트더티 변기세정제 | 물탱크에 한 알, 3~4주 파란물 세정</title>
@@ -630,6 +638,18 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  reel.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) } if (e.key === 'ArrowRight') { e.preventDefault(); step(1) } });
 
  for (const a of document.querySelectorAll('[data-buy]')) { a.href = COUPANG_URL; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer'; }
+ const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
+ document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  const sec = a.closest('section, header, footer');
+  const where = sec ? (sec.id || sec.className.split(' ')[0] || sec.tagName.toLowerCase()) : 'page';
+  if (a.hasAttribute('data-buy')) {
+   const deal = a.closest('.deal');
+   track('coupang_click', { button_location: where, pack: deal ? deal.querySelector('h3').textContent : '', link_url: a.href, transport_type: 'beacon' });
+  } else if (a.href.includes('pf.kakao.com')) {
+   track('kakao_click', { button_location: where, link_url: a.href, transport_type: 'beacon' });
+  }
+ });
  if (CONTACT) document.getElementById('contact').textContent = CONTACT;
 
  const hdr = document.querySelector('header');
