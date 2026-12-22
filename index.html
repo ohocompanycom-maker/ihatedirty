@@ -108,8 +108,9 @@ header.scrolled{box-shadow:0 6px 18px -12px rgba(0,0,0,.5)}
 .product .name{font:800 18px/1.4 var(--body);margin:22px 0 6px}
 .product .en{font-size:15px;color:#d7e5fb}
 .feats{list-style:none;margin:34px 0 36px;padding:0;border-top:2px solid rgba(255,255,255,.35)}
-.feats li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-bottom:2px solid rgba(255,255,255,.35)}
-.feats svg{width:64px;height:64px}
+.feats li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-bottom:2px solid rgba(255,255,255,.35)}
+.feat-pic{width:104px;height:104px;border-radius:26px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.feat-pic img{width:90%;height:90%;object-fit:contain}
 .feats b{display:block;font:400 24px/1.2 var(--display);letter-spacing:-.02em}
 .feats span{font-size:16px;color:#e4edfc}
 .photos{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto}
@@ -396,9 +397,9 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
    <p class="en rise">50g × 4개입 · 물탱크에 넣는 고체형</p>
    <div class="stat rise"><b>1알로 3~4주</b><span>사용 빈도, 수온, 수압에 따라 지속 기간은 달라질 수 있어요.</span></div>
    <ul class="feats rise">
-    <li><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8l5 15h15l-12 9 5 15-13-9-13 9 5-15-12-9h15z"/></svg><div><b>강력 세정</b><span>물때와 찌든 얼룩을 변기 속 구석구석까지 말끔하게 관리해요.</span></div></li>
-    <li><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><circle cx="24" cy="36" r="13" fill="#CBDA46"/><circle cx="43" cy="26" r="10"/><circle cx="45" cy="47" r="7"/></svg><div><b>쫀쫀 거품</b><span>풍성한 거품이 오염 부위에 밀착돼서 손 닿기 어려운 곳까지 닿아요.</span></div></li>
-    <li><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M32 12c5 7 5 13 0 20-5-7-5-13 0-20zM32 32c7-5 13-5 20 0-7 5-13 5-20 0zM32 32c5 7 5 13 0 20-5-7-5-13 0-20zM32 32c-7 5-13 5-20 0 7-5 13-5 20 0z"/></svg><div><b>은은한 가드니아 향</b><span>5성급 호텔에 쓰이는 가드니아 향으로 청소 후에도 산뜻하게.</span></div></li>
+    <li><span class="feat-pic"><img src="assets/f-scrub.webp" alt="변기 속을 솔로 박박 문질러 닦는 파코" loading="lazy"></span><div><b>강력 세정</b><span>물때와 찌든 얼룩을 변기 속 구석구석까지 말끔하게 관리해요.</span></div></li>
+    <li><span class="feat-pic"><img src="assets/f-foam.webp" alt="거품 가득한 큰 스펀지를 든 파코" loading="lazy"></span><div><b>쫀쫀 거품</b><span>풍성한 거품이 오염 부위에 밀착돼서 손 닿기 어려운 곳까지 닿아요.</span></div></li>
+    <li><span class="feat-pic"><img src="assets/f-scent.webp" alt="변기 옆에서 꽃향기를 맡는 파코" loading="lazy"></span><div><b>은은한 가드니아 향</b><span>5성급 호텔에 쓰이는 가드니아 향으로 청소 후에도 산뜻하게.</span></div></li>
    </ul>
    <a class="btn light rise" data-buy href="#">쿠팡에서 구매하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
