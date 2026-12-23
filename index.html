@@ -494,17 +494,17 @@ footer .legal{flex-basis:100%;font-size:12px;color:#9a9a93}
      </g>
      <image id="topView" href="assets/r-top.webp" x="224.2" y="21.8" width="349.8" height="710.6"/>
      <g id="stink"><image href="assets/r-smoke.webp" x="330" y="215" width="150" height="270"/></g>
-     <g id="pacoGrp">
-      <ellipse cx="66" cy="622" rx="170" ry="26" fill="url(#shd)"/>
-      <image href="assets/r-stool.webp" x="-82" y="358" width="297" height="264" preserveAspectRatio="none"/>
-      <g id="pEmpty">
-       <g transform="translate(140 142)"><g id="armUp"><image href="assets/s-armup.webp" x="-276" y="-208" width="451" height="450"/></g></g>
-       <image href="assets/s-body.webp" x="-136" y="-66" width="451" height="450"/>
-       <g transform="translate(140 142)"><g id="armHip"><image href="assets/s-armhip.webp" x="-276" y="-208" width="451" height="450"/><image id="hipLine" href="assets/s-hipline.webp" x="-276" y="-208" width="451" height="450"/></g></g>
-      </g>
-      <image id="pLever" href="assets/s-lever.webp" x="-74" y="-66" width="335" height="450" opacity="0"/>
-     </g>
      <g id="tab"><image href="assets/s-tablet.webp" x="-42" y="-42" width="84" height="84"/></g>
+     <g id="pacoGrp">
+      <ellipse cx="90" cy="622" rx="170" ry="26" fill="url(#shd)"/>
+      <image href="assets/r-stool.webp" x="-58" y="358" width="297" height="264" preserveAspectRatio="none"/>
+      <g id="pEmpty">
+       <g transform="translate(188 142)"><g id="armUp"><image href="assets/s-armup.webp" x="-276" y="-208" width="451" height="450"/></g></g>
+       <image href="assets/s-body.webp" x="-88" y="-66" width="451" height="450"/>
+       <g transform="translate(188 142)"><g id="armHip"><image href="assets/s-armhip.webp" x="-276" y="-208" width="451" height="450"/><image id="hipLine" href="assets/s-hipline.webp" x="-276" y="-208" width="451" height="450"/></g></g>
+      </g>
+      <image id="pLever" href="assets/s-lever.webp" x="-54" y="-66" width="335" height="450" opacity="0"/>
+     </g>
     </g>
    </svg>
 
@@ -766,8 +766,8 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  const q = s => document.querySelector(s);
  const sec = q('#flush'), copy = n => sec.querySelector('.sc.s' + n);
  const pipe = q('#pipeWater'), len = pipe.getTotalLength();
- const mobile = innerWidth <= 760, k = mobile ? 1 : 1.13, cx = mobile ? 230 : 200;
- if (mobile) q('.flush .main').setAttribute('viewBox', '-160 -80 780 870');
+ const mobile = innerWidth <= 760, k = mobile ? 1 : 1.13, cx = mobile ? 245 : 200;
+ if (mobile) q('.flush .main').setAttribute('viewBox', '-125 -80 740 870');
  gsap.set('.flush .s2, .flush .s3, .flush .s4, .flush .s5', {autoAlpha: 0, y: 40});
  gsap.set('#cam', {scale: k, x: cx - 400 * k, y: 355 - 400 * k, transformOrigin: '0 0'});
  gsap.set('#pacoGrp', {x: -520, autoAlpha: 0});
@@ -901,16 +901,16 @@ void main(){
  drift('.d1', 1.05, -.6, 90, 2.3, 's2+=.1'); drift('.d2', 1.1, -.7, -80, 1.8, 's2+=.3');
  drift('.d3', 1.05, -.4, 120, 2.9, 's2+=.2'); drift('.d4', 1.2, -.4, -140, 2.6, 's2+=.4'); drift('.d5', 1.05, -.8, 60, 1.5, 's2+=.7');
  tl.to('#tab', {autoAlpha: 1, duration: .2}, 's2+=1')
-   .to('#tab', {x: 236, y: 70, scale: 1, rotation: 12, duration: 1.1, ease: 'power2.out'}, 's2+=1')
+   .to('#tab', {x: 278, y: 38, scale: 1, rotation: 12, duration: 1.1, ease: 'power2.out'}, 's2+=1')
    // the hand leaves the hip only when the tablet comes close
-   .to('#armHip', {attr: {transform: 'rotate(-46) scale(.2)'}, duration: .36, ease: 'power1.in'}, 's2+=1.5')
+   .to('#armHip', {attr: {transform: 'rotate(-46) scale(.2)'}, duration: .26, ease: 'power1.in'}, 's2+=1.5')
    .to('#hipLine', {opacity: 0, duration: .1}, 's2+=1.5')
    .to('#armUp', {attr: {transform: 'rotate(0) scale(1)'}, duration: .5, ease: 'back.out(1.5)'}, 's2+=1.6')
-   .set('#armHip', {opacity: 0}, 's2+=1.86')
+   .set('#armHip', {opacity: 0}, 's2+=1.76')
    // lid lifts, tablet drops into the water
    .addLabel('toss', 's2+=2.3')
    .to('#lid', {y: -92, x: 40, rotation: 9, svgOrigin: '0 0', duration: .5, ease: 'power2.out'}, 'toss')
-   .to('#tab', {keyframes: [{x: 330, y: -10, rotation: 140, duration: .45, ease: 'power1.out'}, {x: 400, y: 108, rotation: 230, scale: .8, duration: .4, ease: 'power1.in'}]}, 'toss+=.25')
+   .to('#tab', {keyframes: [{x: 345, y: -20, rotation: 140, duration: .45, ease: 'power1.out'}, {x: 400, y: 108, rotation: 230, scale: .8, duration: .4, ease: 'power1.in'}]}, 'toss+=.25')
    .to('#tab', {y: 118, scale: .55, autoAlpha: 0, duration: .25}, 'toss+=1.1')
    .to('#tankGrow', {attr: {rx: 290, ry: 120}, duration: .6}, 'toss+=1.1')
    .to('#lid', {y: 0, x: 0, rotation: 0, duration: .45, ease: 'power2.in'}, 'toss+=1.8')
