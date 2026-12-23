@@ -776,7 +776,7 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  gsap.set('#mTank', {scaleY: 0, transformOrigin: '50% 100%'});
  gsap.set('#mBowl', {opacity: 0});
  gsap.set('.depth img', {autoAlpha: 0});
- gsap.set('#armUp', {attr: {transform: 'rotate(82) scale(.5)'}}); gsap.set('#armHip', {attr: {transform: 'rotate(0) scale(1)'}});
+ gsap.set('#armUp', {attr: {transform: 'translate(0 0) rotate(82) scale(.5)'}}); gsap.set('#armHip', {attr: {transform: 'rotate(0) scale(1)'}});
 
  // flushing water: every part of the bowl moves (sheet and streams run down the wall, pool spins)
  const water = (() => {
@@ -901,16 +901,23 @@ void main(){
  drift('.d1', 1.05, -.6, 90, 2.3, 's2+=.1'); drift('.d2', 1.1, -.7, -80, 1.8, 's2+=.3');
  drift('.d3', 1.05, -.4, 120, 2.9, 's2+=.2'); drift('.d4', 1.2, -.4, -140, 2.6, 's2+=.4'); drift('.d5', 1.05, -.8, 60, 1.5, 's2+=.7');
  tl.to('#tab', {autoAlpha: 1, duration: .2}, 's2+=1')
-   .to('#tab', {x: 278, y: 38, scale: 1, rotation: 12, duration: 1.1, ease: 'power2.out'}, 's2+=1')
+   .to('#tab', {x: 257, y: 66, scale: 1, rotation: 12, duration: 1.1, ease: 'power2.out'}, 's2+=1')
    // the hand leaves the hip only when the tablet comes close
    .to('#armHip', {attr: {transform: 'rotate(-46) scale(.2)'}, duration: .26, ease: 'power1.in'}, 's2+=1.5')
    .to('#hipLine', {opacity: 0, duration: .1}, 's2+=1.5')
-   .to('#armUp', {attr: {transform: 'rotate(0) scale(1)'}, duration: .5, ease: 'back.out(1.5)'}, 's2+=1.6')
+   .to('#armUp', {attr: {transform: 'translate(0 0) rotate(0) scale(1)'}, duration: .5, ease: 'back.out(1.5)'}, 's2+=1.6')
    .set('#armHip', {opacity: 0}, 's2+=1.76')
    // lid lifts, tablet drops into the water
    .addLabel('toss', 's2+=2.3')
    .to('#lid', {y: -92, x: 40, rotation: 9, svgOrigin: '0 0', duration: .5, ease: 'power2.out'}, 'toss')
-   .to('#tab', {keyframes: [{x: 345, y: -20, rotation: 140, duration: .45, ease: 'power1.out'}, {x: 400, y: 108, rotation: 230, scale: .8, duration: .4, ease: 'power1.in'}]}, 'toss+=.25')
+   // short arm winds up, then flings the tablet
+   .to('#armUp', {attr: {transform: 'translate(0 0) rotate(36) scale(1)'}, duration: .2, ease: 'power1.inOut'}, 'toss+=.03')
+   .to('#tab', {x: 238, y: 104, duration: .2, ease: 'power1.inOut'}, 'toss+=.03')
+   .to('#armUp', {attr: {transform: 'translate(12 -12) rotate(-14) scale(1)'}, duration: .16, ease: 'power3.out'}, 'toss+=.24')
+   .to('#pEmpty', {rotation: 4, svgOrigin: '90 380', duration: .16, ease: 'power2.out'}, 'toss+=.24')
+   .to('#pEmpty', {rotation: 0, svgOrigin: '90 380', duration: .35, ease: 'power1.inOut'}, 'toss+=.6')
+   .to('#armUp', {attr: {transform: 'translate(0 0) rotate(0) scale(1)'}, duration: .35, ease: 'power1.inOut'}, 'toss+=.6')
+   .to('#tab', {keyframes: [{x: 330, y: -28, rotation: 140, duration: .45, ease: 'power1.out'}, {x: 400, y: 108, rotation: 230, scale: .8, duration: .4, ease: 'power1.in'}]}, 'toss+=.25')
    .to('#tab', {y: 118, scale: .55, autoAlpha: 0, duration: .25}, 'toss+=1.1')
    .to('#tankGrow', {attr: {rx: 290, ry: 120}, duration: .6}, 'toss+=1.1')
    .to('#lid', {y: 0, x: 0, rotation: 0, duration: .45, ease: 'power2.in'}, 'toss+=1.8')
