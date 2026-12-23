@@ -390,6 +390,7 @@ footer a{text-decoration:none;color:#fff;font-weight:800}
 .depth .g1{width:230px;left:-7%;bottom:3%;filter:blur(7px)}.depth .g2{width:120px;left:39%;top:9%}.depth .g3{width:170px;right:-7%;top:50%;filter:blur(4px)}.depth .g4{width:96px;left:44%;bottom:7%}
 .flush .copies{z-index:2}.depth{z-index:1}
 @keyframes stink{0%{transform:translateY(16px);opacity:0}30%{opacity:.34}100%{transform:translateY(-22px);opacity:0}}
+.flush .water{position:absolute;left:0;top:0;opacity:0;pointer-events:none;transform-origin:0 0}
 #tab,#pacoGrp,#bowlBlue{opacity:0}.scrolly #bowlBlue{opacity:1}
 /* scrolly mode (JS + GSAP loaded) */
 .scrolly .flush{height:860vh;margin-top:calc(-1*var(--hdr))}
@@ -486,7 +487,7 @@ footer .legal{flex-basis:100%;font-size:12px;color:#9a9a93}
      <g id="front">
      <image href="assets/r-body.webp" x="218.75" y="39.06" width="359.38" height="742.19"/>
      <g mask="url(#tankMask)"><image href="assets/r-tankblue.webp" x="234.38" y="70.31" width="328.12" height="78.12"/></g>
-     <g id="bowlBlue" mask="url(#flushMask)"><image href="assets/r-bowlblue.webp" x="261.72" y="367.19" width="277.34" height="183.59"/>
+     <g id="bowlBlue" mask="url(#flushMask)"><image id="bowlImg" href="assets/r-bowlblue.webp" x="261.72" y="367.19" width="277.34" height="183.59"/>
       <g transform="translate(400.4 503) scale(1 .488)"><g id="vortex"><image href="assets/r-vortex.webp" x="-50" y="-50" width="100" height="100"/></g></g></g>
      <g transform="translate(570 90)"><g id="lid"><image href="assets/r-lid.webp" x="-339.53" y="-43.12" width="339.84" height="93.75"/></g></g>
      <g transform="translate(296 157)"><g id="lever" transform="rotate(0)"><image href="assets/r-lever.webp" x="-53.81" y="-24.19" width="78.12" height="54.69"/></g></g>
@@ -772,6 +773,110 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  gsap.set('#mBowl', {opacity: 0});
  gsap.set('.depth img', {autoAlpha: 0});
 
+ // flushing water: every part of the bowl moves (sheet and streams run down the wall, pool spins)
+ const water = (() => {
+  const main = q('.flush .main'), slot = q('#bowlImg'), art = main.parentElement;
+  const cv = document.createElement('canvas'); cv.className = 'water'; cv.width = innerWidth <= 760 ? 568 : 852; cv.height = cv.width * 564 / 852;
+  const gl = cv.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false});
+  const state = {p: 0};
+  if (!gl) return state;
+  const VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D photo,clean;uniform float t,p;
+const vec2 C=vec2(.5,.755);                        // drain
+const vec2 E=vec2(.498,.520),ER=vec2(.400,.369);   // opening of the bowl
+const vec2 L=vec2(.498,.672),LR=vec2(.312,.205);   // pool
+const float A=.662;
+float h2(vec2 q){vec3 a=fract(vec3(q.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+float ns(vec2 q,float w){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);float x0=mod(i.x,w),x1=mod(i.x+1.,w);
+ return mix(mix(h2(vec2(x0,i.y)),h2(vec2(x1,i.y)),f.x),mix(h2(vec2(x0,i.y+1.)),h2(vec2(x1,i.y+1.)),f.x),f.y);}
+float ray(vec2 d,vec2 c,vec2 r){vec2 o=(C-c)/r,k=d/r;float a=dot(k,k),b=dot(o,k),e=dot(o,o)-1.;return (-b+sqrt(max(b*b-a*e,0.)))/a;}
+vec2 dir(float a){return vec2(cos(a),sin(a)*.488/A);}
+float lim(vec2 d){return min(ray(d,L,LR),ray(d,E,ER)*.995);}
+vec3 pool(float a,float f,float turn){float b=a-turn;vec2 d=dir(b);return texture2D(photo,C+d*lim(d)*f*.96).rgb;}
+void main(){
+ vec2 e=(v-E)/ER;float inside=1.-smoothstep(.965,1.,length(e));if(inside<=0.){gl_FragColor=vec4(0.);return;}
+ vec2 d=v-C;float a=atan(d.y*A/.488,d.x);vec2 u=dir(a);float r=length(d)/length(u);
+ float R=ray(u,E,ER),P=lim(u);
+ float s=clamp((r-P)/max(R-P,.02),0.,1.);          // 0 at the pool, 1 under the rim
+ float wall=max(R-P,.0);float g=a/6.28318+.5;float fall=(1.-s)*wall;  // distance fallen
+ // --- wall
+ float bend=(ns(vec2(g*14.,fall*7.-t*.7),14.)-.5)*.022*(1.-s*.6);
+ float gg=g+bend+fall*.035;
+ float speed=fall*(3.2+fall*2.)-t*1.05;
+ float bands=ns(vec2(gg*22.+.3,fall*1.3-t*.22),22.);
+ float stream=smoothstep(.50,.72,bands+s*s*.10);
+ float body=smoothstep(.34,.60,bands);
+ float fine=ns(vec2(gg*150.,speed*1.3),150.)*.55+ns(vec2(gg*290.,speed*2.3+3.),290.)*.45;
+ float ripple=ns(vec2(gg*64.,speed*2.1),64.);
+ float clump=ns(vec2(gg*38.,speed*1.1+9.),38.);
+ vec3 base=texture2D(clean,v).rgb;float lum=dot(base,vec3(.33));
+ vec3 light=vec3(.47,.76,.97),mid=vec3(.17,.52,.93),deep=vec3(.05,.29,.77);
+ float thick=.16+.26*ripple+.24*clump+.18*body+.16*(fine-.5);
+ vec3 sheet=mix(base,light*(lum*.35+.72),clamp(thick+.12,0.,1.));
+ vec3 col=mix(sheet,mix(mid,deep,smoothstep(.3,.75,fine*.6+clump*.4)),stream*(.42+.5*fine));
+ float glint=smoothstep(.62,.86,fine)*smoothstep(.40,.75,ripple);
+ col+=vec3(.75,.88,1.)*glint*(.14+.55*body);
+ col-=vec3(.10,.07,.03)*smoothstep(.62,.9,ns(vec2(gg*90.,speed*1.7),90.))*(1.-stream);
+ col*=mix(1.,.74,smoothstep(.80,1.,s)*smoothstep(.1,-.6,e.y));          // shade under the rim
+ // --- the front runs down from the rim in fingers, later thins out from the top
+ float gw=g+(ns(vec2(g*19.,4.),19.)-.5)*.045+(ns(vec2(g*40.,fall*9.),40.)-.5)*.007;
+ float comb=.5+.5*cos(gw*6.28318*17.);
+ float finger=comb*comb*(.38+.34*ns(vec2(gw*17.,2.),17.))+ns(vec2(gw*51.,7.),51.)*.10+.16*(.5+.5*cos(g*6.28318*3.+1.));
+ float whole=clamp((R-r)/R,0.,1.);
+ float front=p*3.1-(1.-finger)*.62-.02;
+ float on=smoothstep(0.,.03,front-whole);on*=.72+.28*smoothstep(.02,.30,front-whole);
+ float lip=on*(1.-smoothstep(.0,.10,front-whole));
+ col=mix(col,deep,lip*.40);
+ float off=(p-1.25)*1.9-finger*.75-ns(vec2(gg*85.,fall*3.-t*.5),85.)*.16;
+ float gone=smoothstep(-.05,.05,off-(1.-s))*step(1.2,p);
+ float trail=clamp(stream*(.62+.5*fine)+body*.22*ripple,0.,1.);
+ col=mix(col,mix(base+.03,col,trail),gone);
+ // --- pool: whole surface turns, faster towards the drain
+ float f=clamp(r/max(P,.01),0.,1.);
+ float T=1.9,ph=fract(t/T),ph2=fract(t/T+.5);float shear=mix(2.6,.0,smoothstep(0.,1.,f));
+ float turn=t*1.75;
+ vec3 w1=pool(a,f,turn+(ph-.5)*shear),w2=pool(a,f,turn+(ph2-.5)*shear);
+ vec3 w=mix(w1,w2,abs(ph*2.-1.));
+ float sw=ns(vec2((g-turn/6.28318)*22.+f*9.,f*9.+t*.9),22.);
+ w+=vec3(.55,.68,.8)*smoothstep(.72,.95,sw)*smoothstep(.25,.6,f)*.30;
+ float edge=P*(1.+(ns(vec2(g*26.+t*1.1,t*1.3),26.)-.5)*.13+(ns(vec2(g*60.,t*2.4),60.)-.5)*.05);
+ float inpool=1.-smoothstep(edge*.93,edge*1.03,r);
+ float hit=smoothstep(.80,.98,r/edge)*(1.-smoothstep(1.,1.10,r/edge));      // foam where the streams land
+ float foam=ns(vec2(g*95.,t*3.+r*30.),95.)*.6+ns(vec2(g*40.,t*1.7),40.)*.4;
+ float fill=smoothstep(.10,.55,p);float inl=inpool*smoothstep(1.-fill*1.12,1.06-fill*1.12+.02,1.-f*.98+ .0);
+ col=mix(col,w,inpool);col=mix(col,vec3(.86,.94,1.),hit*smoothstep(.52,.82,foam)*(.35+.5*body)*(1.-gone*.7));
+ float drain=inpool*smoothstep(0.,.12,fill*1.08-f);
+ float al=max(on,drain)*inside*smoothstep(0.,.02,p);
+ gl_FragColor=vec4(clamp(col,0.,1.)*al,al);}`;
+  const sh = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
+  const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  Promise.all([load('assets/r-bowlblue.webp'), load('assets/r-bowlclean.webp')]).then(imgs => {
+   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error('link'); gl.useProgram(pr);
+   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+   const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+   imgs.forEach((im, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+    for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
+    gl.uniform1i(gl.getUniformLocation(pr, i ? 'clean' : 'photo'), i);
+   });
+   const ut = gl.getUniformLocation(pr, 't'), up = gl.getUniformLocation(pr, 'p');
+   main.after(cv); q('#bowlBlue').style.visibility = 'hidden';
+   let lost = false; cv.addEventListener('webglcontextlost', () => { lost = true; cv.remove(); q('#bowlBlue').style.visibility = ''; });
+   const frame = ms => {
+    if (lost) return;
+    requestAnimationFrame(frame);
+    const vis = +getComputedStyle(main).opacity;
+    if (state.p < .005 || vis < .01) { if (cv.style.opacity !== '0') cv.style.opacity = '0'; return; }
+    const b = slot.getBoundingClientRect(), a = art.getBoundingClientRect();
+    if (b.bottom < 0 || b.top > innerHeight) return;
+    cv.style.opacity = vis; cv.style.width = b.width + 'px'; cv.style.height = b.height + 'px'; cv.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px)`;
+    gl.uniform1f(ut, (ms / 1000) % 600); gl.uniform1f(up, state.p); gl.viewport(0, 0, cv.width, cv.height); gl.drawArrays(gl.TRIANGLES, 0, 3);
+   };
+   requestAnimationFrame(frame);
+  }).catch(e => console.warn('water', e.message || e));
+  return state;
+ })();
+
  const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true}});
  const drift = (el, from, to, spin, dur, at) => tl.fromTo(el, {y: () => innerHeight * from, rotation: -spin / 2, autoAlpha: 1}, {y: () => innerHeight * to, rotation: spin, duration: dur, immediateRender: false}, at).set(el, {autoAlpha: 0});
  tl.to({}, {duration: .7})
@@ -813,6 +918,7 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
    .to(sec, {backgroundColor: '#2E75DD', color: '#fff', duration: .7}, 's3')
    .to(copy(3), {autoAlpha: 1, y: 0, duration: .5}, 's3+=.45')
    .to('#flushGrow', {attr: {rx: 275, ry: 333}, duration: 1.5, ease: 'power1.in'}, 's3')
+   .to(water, {p: 2, duration: 2.6}, 's3')
    .fromTo('#vortex', {rotation: 0}, {rotation: 900, svgOrigin: '0 0', duration: 3.6}, 's3')
    .to('#lever', {attr: {transform: 'rotate(0)'}, duration: .3}, 's3+=.7')
    .to('#pLever', {y: 0, duration: .3}, 's3+=.7')
