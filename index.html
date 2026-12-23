@@ -863,21 +863,21 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  addEventListener('scroll', paint, {passive: true}); addEventListener('resize', paint); paint();
 
  // brand values: each headline types itself out and lights up as it reaches the reading line
- const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // typing and the diary loop run on every phone, also with system animations turned off (owner's decision)
  const rows = [...document.querySelectorAll('.values li')].map(li => {
   const h = li.querySelector('h3'), text = h.textContent;
   h.setAttribute('aria-label', text);
   h.innerHTML = '<span class="tw" aria-hidden="true">' + text.split(' ').map(w => '<span class="w">' + [...w].map(c => `<i>${c}</i>`).join('') + '</span>').join(' ') + '</span>';
-  return {li, chars: [...h.querySelectorAll('i')], n: still ? 99 : 0, reached: false, timer: 0};
+  return {li, chars: [...h.querySelectorAll('i')], n: 0, reached: false, timer: 0};
  });
- const show = r => r.chars.forEach((c, i) => { c.classList.toggle('off', i >= r.n); c.classList.toggle('cur', !still && i === Math.max(0, Math.min(r.n, r.chars.length) - 1)); });
+ const show = r => r.chars.forEach((c, i) => { c.classList.toggle('off', i >= r.n); c.classList.toggle('cur', i === Math.max(0, Math.min(r.n, r.chars.length) - 1)); });
  const type = r => { clearInterval(r.timer); r.n = 0; show(r); r.timer = setInterval(() => { r.n++; show(r); if (r.n >= r.chars.length) clearInterval(r.timer); }, 95); };
  const light = () => {
   let on = -1;
   rows.forEach((r, i) => {
    const hit = r.li.getBoundingClientRect().top < innerHeight * .74;
    if (hit) on = i;
-   if (hit !== r.reached) { r.reached = hit; if (!still) { if (hit) type(r); else { clearInterval(r.timer); r.n = 0; show(r); } } }
+   if (hit !== r.reached) { r.reached = hit; if (hit) type(r); else { clearInterval(r.timer); r.n = 0; show(r); } }
   });
   rows.forEach((r, i) => r.li.classList.toggle('on', i === on));
  };
@@ -892,7 +892,7 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
  const period = () => reel.children[N].offsetLeft - reel.children[0].offsetLeft;
  let pos = 0, push = 0, hold = 0, over = false, seen = false, last = 0;
  window.reelStep = d => { push += d * Math.max(200, reel.clientWidth * .6); };
- reel.addEventListener('mouseenter', () => over = true); reel.addEventListener('mouseleave', () => over = false);
+ reel.addEventListener('pointerenter', e => over = e.pointerType === 'mouse'); reel.addEventListener('pointerleave', () => over = false);
  reel.addEventListener('focus', () => over = reel.matches(':focus-visible')); reel.addEventListener('blur', () => over = false);
  for (const e of ['touchstart', 'touchmove', 'touchend', 'wheel']) reel.addEventListener(e, () => hold = performance.now() + 1600, {passive: true});
  const roll = t => {
@@ -901,7 +901,7 @@ const units = OFFERS.map(o => Math.round(o.price / (parseInt(o.name) || 1)));
    if (Math.abs(reel.scrollLeft - pos) > 2) pos = reel.scrollLeft;   // moved by hand
    const p = period(); let mv = 0;
    if (push) { mv = push * Math.min(1, dt / 160); if (Math.abs(push) < 1) mv = push; push -= mv; }
-   else if (!over && !still && t > hold) mv = dt * .045;
+   else if (!over && t > hold) mv = dt * .045;
    if (mv) { pos += mv; if (pos >= p) pos -= p; if (pos < 0) pos += p; reel.scrollLeft = pos; }
   }
   requestAnimationFrame(roll);
